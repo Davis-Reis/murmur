@@ -51,25 +51,25 @@ int main() {
     sock.close();
 
     bool threw = false;
-    try { murmur::read_framed(client) };
+    try { murmur::read_framed(client); }
     catch (const socpp:ConnectionError&) { threw = true };
     CHECK(threw);
 
     auto listener = socpp::Socket::listen(port);
-    auto sock = socpp:Socket::connect(IP, listener.local_port());
+    auto sock = socpp::Socket::connect(IP, listener.local_port());
     auto client = listener.accept();
 
     std::array<uint8_t, 4> header{0x00, 0x00, 0x00, 0x64};  // 0x64 in last position means len 100
-    std::array<uint8_t, 10> body{}                          // only send 10
+    std::array<uint8_t, 10> body{};                         // only send 10
     
     sock.write_all(header.data(), header.size());
     sock.write_all(body.data(), body.size());
     sock.close();
 
     bool thew = false;
-    try { murmur::read_framed(client) };
-    catch (const socpp::ConnectionError&) { threw = true };
-    CHECK(threw)
+    try { murmur::read_framed(client); }
+    catch (const socpp::ConnectionError&) { threw = true; }
+    CHECK(threw);
 
     return 0;
 }

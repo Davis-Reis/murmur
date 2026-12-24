@@ -3,7 +3,7 @@
 #include <cstdio>
 #include <cstdlib>
 
-#define CHECK(cond) {                                           \
+#define CHECK(cond)                                             \
     do {                                                        \
         if (!(cond)) {                                          \
             std::fprintf(stderr, "%s:%d: CHECK failed: %s\n",   \
