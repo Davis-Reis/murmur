@@ -14,7 +14,7 @@ int main() {
 
     // write testing
     auto listener = socpp::Socket::listen(port);
-    auto sock = socpp::Socket::connect(IP, port);
+    auto sock = socpp::Socket::connect(IP, listener.local_port());
     auto client = listener.accept();
 
 
@@ -31,7 +31,7 @@ int main() {
 
     // Clean close
     auto listener = socpp::Socket::listen(port);
-    auto sock = socpp::Socket::connect(IP, port);
+    auto sock = socpp::Socket::connect(IP, listener.local_port());
     auto client = listener.accept();
 
     sock.close();
@@ -43,7 +43,7 @@ int main() {
     // Readfamed should only ever encounter bytes 8, 4, len, 4, len
     // if we force 2, 2, ... we should throw
     auto listener = socpp::Socket::listen(port);
-    auto sock = socpp::Socket::connect(IP, port);
+    auto sock = socpp::Socket::connect(IP, listener.local_port());
     auto client = listener.accept();
 
     std::array<uint8_t, 2> partial{0x00, 0x00};
@@ -56,7 +56,7 @@ int main() {
     CHECK(threw);
 
     auto listener = socpp::Socket::listen(port);
-    auto sock = socpp:Socket::connect(IP, port);
+    auto sock = socpp:Socket::connect(IP, listener.local_port());
     auto client = listener.accept();
 
     std::array<uint8_t, 4> header{0x00, 0x00, 0x00, 0x64};  // 0x64 in last position means len 100
