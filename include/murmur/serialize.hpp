@@ -2,7 +2,14 @@
 
 #include "package.hpp"
 
+#include <stdexcept>
+
 namespace murmur {
+
+// Serialize error to catch errors specific to serialization
+struct DeserializeError : std::runtime_error {
+    using std::runtime_error::runtime_error;
+};
 
 // Serializes a package into a vector to send over a connection
 // Params:

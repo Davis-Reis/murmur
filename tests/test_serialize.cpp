@@ -46,6 +46,16 @@ int main() {
     CHECK(out_64 = 0x0123456789ABCDEF);
     CHECK(span_64.empty());
 
+    // Bad length test
+    // Timepoint is supposed to be 8 bytes long
+    // read_u64 runs on timepoint and interprets, what happens if you get something of a different length
+    std::vector<std::uint8_t> badTimepoint{0x01, 0x23, 0x45, 0x67, 0x89};
+    std::span<const uint8_t> buf{badTimepoint};
+    std::uint64_t out;
+    bool threw = false;
+    try { out = murmur::read_u64(buf); }
+    catch (const murmur::DeserializeError&) { threw = true; }
+    CHECK(threw);
+
     return 0;
 }
-

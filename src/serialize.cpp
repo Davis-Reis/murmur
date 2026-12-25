@@ -39,7 +39,7 @@ void append_u64(std::vector<std::uint8_t>& out, uint64_t x) {
 // Helper function to translate uint8 vector from network to host bytes
 std::uint32_t read_u32(std::span<const std::uint8_t>& buf) {
     if (buf.size() < 4) {
-        throw std::runtime_error("read_u32: buffer underrun");
+        throw murmur::DeserializeError("read_u32: buffer underrun");
     }
     std::uint32_t result = (static_cast<std::uint32_t>(buf[0]) << 24)
         | (static_cast<std::uint32_t>(buf[1]) << 16)
@@ -51,8 +51,8 @@ std::uint32_t read_u32(std::span<const std::uint8_t>& buf) {
 
 // Helper function to translate uint8 vector from network to host bytes
 std::uint64_t read_u64(std::span<const std::uint8_t>& buf) {
-    if (buf.size() < 4) {
-        throw std::runtime_error("read_u64: buffer underrun");
+    if (buf.size() < 8) {
+        throw murmur::DeserializeError("read_u64: buffer underrun");
     }
     std::uint64_t result = (static_cast<std::uint64_t>(buf[0]) << 56)
     | (static_cast<std::uint64_t>(buf[1]) << 48)
@@ -93,7 +93,7 @@ Package deserialize(std::span<const std::uint8_t> data) {
 
     std::uint32_t senderlen = read_u32(data);
     if (data.size() < senderlen) {
-        throw std::runtime_error("deserialize: sender len exceeds buffer");
+        throw murmur::DeserializeError("deserialize: sender len exceeds buffer");
     }
 
     std::string sender(data.begin(), data.begin() + senderlen);
@@ -102,7 +102,7 @@ Package deserialize(std::span<const std::uint8_t> data) {
 
     std::uint32_t bodylen = read_u32(data);
     if (data.size() < bodylen) {
-        throw std::runtime_error("deserialize: body len exceeds buffer");
+        throw murmur::DeserializeError("deserialize: body len exceeds buffer");
     }
 
     std::string body(data.begin(), data.begin() + bodylen);
